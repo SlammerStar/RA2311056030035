@@ -1,9 +1,11 @@
+const cors = require('cors');
 const express = require('express');
 const logger = require('../logging_middleware/logger');
 const { getTopNotifications } = require('./logic');
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 app.use(logger);
 
 app.get('/', (req, res) => {
